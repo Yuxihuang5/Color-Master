@@ -147,3 +147,13 @@ One standalone HTML file using vanilla JS/CSS and Canvas 2D, no remote dependenc
 ## 颜色菜单层级修复（2026-12-16）
 - 目标色卡为独立的高层叠放上下文（`z-index:30`），画布保持低层（`z-index:1`），确保弹出的 24 节气颜色菜单绘制在画布前面。
 - 下拉菜单可在小屏幕内部滚动，避免被画布的毛玻璃效果遮挡；不得改动绘画画布的触摸处理与原有配色。
+
+## 2026-12-17 厚颜料渲染更新
+- 点击颜料：以紧凑、不规则的立体圆丘代替横向扁椭圆，加入中心隆起、卷边、局部褶皱和非对称厚度。
+- 持续涂抹：移动高度场中的颜料，画笔前沿产生自然的宽幅堆积纹理，禁止重复椭圆贴片式涂抹。
+- 光照：双尺度法线、柔光箱宽高光、局部亮斑和接触阴影，避免过曝的白色硬线。
+- 保持原有 24 节气配色、声音、成绩与 GitHub Pages 静态部署方式。
+
+- Fresh pigment deposits are true circles in the isotropic simulation grid (rx=ry), with a raised volumetric dome, gentle softbox highlights and no horizontal squash. Dragging still advects the same paint volume.
+
+- 新添加的颜料默认在调色画布上方约 24–30% 高度落下，保留左右交替和厚圆形颜料效果。
